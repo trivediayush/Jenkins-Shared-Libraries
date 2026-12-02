@@ -6,8 +6,11 @@ def call(Map config = [:]) {
     if (!(scanType in ['fs', 'image'])) throw new IllegalArgumentException("scanType must be 'fs' or 'image'")
     String target = config.target ? config.target.toString().trim() : (scanType == 'fs' ? '.' : '')
     if (!target) throw new IllegalArgumentException('target is required for an image scan')
-    String severity = SharedLibraryUtils.optional(config, 'severity', 'HIGH,CRITICAL')
-    if (!(severity ==~ /(?i)[A-Z,]+/)) throw new IllegalArgumentException('severity must be comma-separated severity levels')
+
+    String severity = SharedLibraryUtils.optional(config, 'severity', 'HIGH,CRITICAL').toUpperCase()
+    if (!(severity ==~ /(UNKNOWN|LOW|MEDIUM|HIGH|CRITICAL)(,(UNKNOWN|LOW|MEDIUM|HIGH|CRITICAL))*/)) {
+        throw new IllegalArgumentException('severity must be a comma-separated list of UNKNOWN, LOW, MEDIUM, HIGH, or CRITICAL')
+    }
     int exitCode = config.exitCode == null ? 1 : config.exitCode as int
     if (exitCode < 0 || exitCode > 255) throw new IllegalArgumentException('exitCode must be between 0 and 255')
 
@@ -17,8 +20,4 @@ def call(Map config = [:]) {
     if (config.output) command.addAll(['--output', config.output.toString()])
     command << target
     sh(script: command.collect { SharedLibraryUtils.shellQuote(it) }.join(' '))
-}
-
-def call() {
-    call([:])
 }
