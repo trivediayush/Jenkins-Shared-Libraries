@@ -24,7 +24,3 @@ def call(Map config = [:]) {
     }
     sh(script: command.collect { SharedLibraryUtils.shellQuote(it) }.join(' '))
 }
-
-def call() {
-    call([:])
-}
