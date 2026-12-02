@@ -18,7 +18,7 @@ def call(Map config = [:]) {
     )]) {
         sh(script: """#!/bin/sh
 set +x
-printf '%s' "$DOCKER_REGISTRY_PASSWORD" | docker login --username "$DOCKER_REGISTRY_USERNAME" --password-stdin${registryArgument}
+printf '%s' "\$DOCKER_REGISTRY_PASSWORD" | docker login --username "\$DOCKER_REGISTRY_USERNAME" --password-stdin${registryArgument}
 """)
         sh(script: "docker push ${SharedLibraryUtils.shellQuote(image)}")
         if (config.logout != false) sh(script: "docker logout${registryArgument}")
