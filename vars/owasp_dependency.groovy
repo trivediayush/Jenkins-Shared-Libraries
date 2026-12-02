@@ -11,7 +11,3 @@ def call(Map config = [:]) {
     )
     if (config.publishReport != false) dependencyCheckPublisher(pattern: reportPattern)
 }
-
-def call() {
-    call([:])
-}
