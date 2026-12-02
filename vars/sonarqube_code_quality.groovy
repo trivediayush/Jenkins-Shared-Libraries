@@ -13,7 +13,3 @@ def call(Map config = [:]) {
     if (qualityGate?.status) echo "SonarQube quality gate: ${qualityGate.status}"
     return qualityGate
 }
-
-def call() {
-    call([:])
-}
